@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>Pimpinan - Panduan ERP</title><link rel="stylesheet" href="gaya.css"></head>
+<body><header class="atas"><a href="index.html">Panduan ERP</a><button type="button" aria-label="Menu">Menu</button></header>
+<div class="tata"><nav class="samping"><a href="index.html">Beranda</a><a href="gudang.html">Gudang</a><a href="produksi.html">Produksi</a><a href="keuangan.html">Keuangan dan Akuntansi</a><a href="admin.html">Admin</a><a href="purchasing.html">Purchasing</a><a href="manajer.html">Manajer Operasional</a><a href="pimpinan.html" class="aktif">Pimpinan</a><div class="daftar-isi"><a href="#b1">1. Menu yang Bapak lihat</a><a href="#b2">2. Menyetujui PO dan Kas Kecil</a><a href="#b3">3. Mengesahkan Hutang Awal</a><a href="#b4">4. Memverifikasi rekening supplier</a><a href="#b5">5. Membatalkan atau merevisi penerimaan barang</a><a href="#b6">6. Laporan</a><a href="#b7">7. Yang perlu diingat</a></div></nav><main><article><h1>Panduan Akun Pimpinan</h1>
+<p>Sistem ERP. Ditulis 24 Desember 2026 dari layar uji, memakai akun dengan hak "Pimpinan". Angka di gambar adalah data contoh.</p>
+<h2 id="b1">1. Menu yang Bapak lihat</h2>
+<ul><li>
+<b>Dashboard:</b> ringkasan stok, nilai stok, dan pembelian.
+</li><li>
+<b>Inventori:</b> Barang Masuk, Stok.
+</li><li>
+<b>Transaksi:</b> Purchasing, Permintaan Barang, Belanja Kas Kecil.
+</li><li>
+<b>Finance:</b> Bank, Pembayaran (Cash, Transfer, Rekap Mingguan, Giro, Hutang Awal). Hanya dilihat, kecuali mengesahkan Hutang Awal.
+</li><li>
+<b>Akuntansi:</b> Dashboard Keuangan, Laba-Rugi, Neraca.
+</li><li>
+<b>Laporan:</b> Laporan Pembelian, Ringkasan Stok, Riwayat Mutasi.
+</li><li>
+<b>Master Data:</b> Barang, Supplier.
+</li></ul>
+<p>Wewenang yang hanya Bapak pegang:</p>
+<ul><li>
+menyetujui PO dan Kas Kecil;
+</li><li>
+mengesahkan Hutang Awal;
+</li><li>
+memverifikasi rekening supplier;
+</li><li>
+membatalkan atau merevisi penerimaan barang.
+</li></ul>
+<p>Sistem mengirim notifikasi setiap ada yang menunggu persetujuan Bapak.</p>
+<h2 id="b2">2. Menyetujui PO dan Kas Kecil</h2>
+<p>Pengajuan sampai ke Bapak sesudah diperiksa Manajer.</p>
+<ol><li>
+Buka <b>Transaksi → Purchasing</b> atau <b>Belanja Kas Kecil</b>. Cari pengajuan berstatus <b>Menunggu Pimpinan</b>.
+</li><li>
+Tekan <b>Detail</b>.
+</li></ol>
+<figure><img src="gambar-pimpinan/03_detail_po_menunggu_bos.png" alt="Detail menunggu pimpinan" loading="lazy"></figure>
+<ol><li>
+Periksa barang, jumlah, dan total, lalu pilih:
+<ul><li>
+<b>Setujui &amp; Terbitkan Kode:</b> nomor <code>SK-P</code> (PO) atau <code>SK-KK</code> (Kas Kecil) terbit. PO lanjut ke Admin atau Purchasing untuk dibuka ke supplier. Kas Kecil boleh dicairkan Keuangan.
+</li><li>
+<b>Tolak:</b> isi alasannya.
+</li></ul>
+</li></ol>
+<p>Kalau harga di PO nanti naik dari yang Bapak setujui, PO kembali ke Bapak untuk disetujui ulang.</p>
+<h2 id="b3">3. Mengesahkan Hutang Awal</h2>
+<figure><img src="gambar-pimpinan/05_hutang_awal.png" alt="Hutang Awal" loading="lazy"></figure>
+<p>Hutang Awal adalah bon supplier yang belum lunas saat sistem mulai dipakai. Bon dimasukkan Super Admin, dan baru berlaku sesudah Bapak sahkan.</p>
+<ol><li>
+Buka <b>Finance → Hutang Awal</b>.
+</li><li>
+Tekan <b>Lihat bon</b> untuk mencocokkan dengan kertasnya.
+</li><li>
+Tekan <b>Sahkan</b> (satu bon) atau <b>Sahkan Semua</b>. Bon yang salah ditekan <b>Tolak</b>.
+</li><li>
+Koreksi nilai bon juga menunggu pengesahan Bapak (status <b>Koreksi Menunggu</b>).
+</li></ol>
+<h2 id="b4">4. Memverifikasi rekening supplier</h2>
+<p>Keuangan hanya bisa mentransfer ke rekening supplier yang sudah Bapak verifikasi. Ini mencegah uang terkirim ke rekening yang salah atau palsu.</p>
+<ol><li>
+Buka <b>Master Data → Supplier</b>, lalu tekan detail supplier (rekening bank, riwayat PO).
+</li><li>
+Cocokkan nomor dan nama rekening dengan surat atau invoice supplier, lalu tekan <b>Verifikasi</b>.
+</li></ol>
+<h2 id="b5">5. Membatalkan atau merevisi penerimaan barang</h2>
+<p>Kalau gudang salah mencatat barang datang:</p>
+<ol><li>
+Buka <b>Inventori → Barang Masuk</b>, lalu buka detail penerimaan itu.
+</li><li>
+Tekan <b>Batalkan Penerimaan</b> (stok dikembalikan) atau <b>Revisi Data</b> (membetulkan jumlah).
+</li></ol>
+<figure><img src="gambar-pimpinan/04_detail_terima.png" alt="Detail penerimaan" loading="lazy"></figure>
+<h2 id="b6">6. Laporan</h2>
+<ul><li>
+<b>Dashboard:</b> nilai stok di gudang, stok menipis, dan ringkasan.
+</li><li>
+<b>Laporan Pembelian:</b> total belanja PO dan Kas Kecil per bulan, dan yang belum dibayar.
+</li><li>
+<b>Laba-Rugi</b> dan <b>Neraca:</b> periode akuntansi berjalan dari tanggal 29 sampai tanggal 28.
+</li></ul>
+<figure><img src="gambar-pimpinan/10_laporan_pembelian.png" alt="Laporan Pembelian" loading="lazy"></figure>
+<h2 id="b7">7. Yang perlu diingat</h2>
+<ul><li>
+Jangan memakai akun orang lain, dan jangan meminjamkan akun Bapak. Satu akun hanya bisa dipakai di satu perangkat sekaligus.
+</li><li>
+Persetujuan Bapak tercatat dengan nama dan waktu di riwayat setiap dokumen.
+</li></ul></article></main></div>
+<script>
+document.querySelector('header.atas button').addEventListener('click',()=>document.body.classList.toggle('menu-buka'));
+document.querySelectorAll('nav.samping a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-buka')));
+document.querySelectorAll('article img').forEach(i=>i.addEventListener('click',()=>i.classList.toggle('besar')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('img.besar').forEach(i=>i.classList.remove('besar'))});
+</script></body></html>

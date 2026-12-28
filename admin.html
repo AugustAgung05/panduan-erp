@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>Admin - Panduan ERP</title><link rel="stylesheet" href="gaya.css"></head>
+<body><header class="atas"><a href="index.html">Panduan ERP</a><button type="button" aria-label="Menu">Menu</button></header>
+<div class="tata"><nav class="samping"><a href="index.html">Beranda</a><a href="gudang.html">Gudang</a><a href="produksi.html">Produksi</a><a href="keuangan.html">Keuangan dan Akuntansi</a><a href="admin.html" class="aktif">Admin</a><div class="daftar-isi"><a href="#b1">1. Menu yang Anda lihat</a><a href="#b2">2. Alur pembelian</a><a href="#b3">3. Membuat Permintaan Barang</a><a href="#b4">4. Membuat PO ke supplier (+PO)</a><a href="#b5">5. Supplier dan Barang</a><a href="#b6">6. Yang tidak boleh dilakukan</a></div><a href="purchasing.html">Purchasing</a><a href="manajer.html">Manajer Operasional</a><a href="pimpinan.html">Pimpinan</a></nav><main><article><h1>Panduan Akun Admin</h1>
+<p>Sistem ERP. Ditulis 24 Desember 2026 dari layar uji, memakai akun dengan hak "Admin". Angka di gambar adalah data contoh.</p>
+<h2 id="b1">1. Menu yang Anda lihat</h2>
+<ul><li>
+<b>Inventori:</b> Barang Masuk (hanya dilihat), Stok.
+</li><li>
+<b>Transaksi:</b> Purchasing, Permintaan Barang.
+</li><li>
+<b>Master Data:</b> Barang, Kategori, Satuan (UoM), Supplier.
+</li></ul>
+<p>Tugas Anda di fase 1:</p>
+<ul><li>
+membuat Permintaan Barang;
+</li><li>
+membuat PO ke supplier sesudah pimpinan menyetujui, untuk PO internal maupun PO lewat perantara;
+</li><li>
+mengurus data Supplier dan Barang.
+</li></ul>
+<p>Anda tidak mencatat barang datang. Itu tugas gudang, supaya yang memesan tidak sekaligus menerima barangnya.</p>
+<h2 id="b2">2. Alur pembelian</h2>
+<ol><li>
+Anda membuat <b>Permintaan Barang</b>. Nomor <code>SK-PR</code> terbit.
+</li><li>
+Manajer memeriksa perlu atau tidak, lalu pimpinan menyetujui. Nomor <code>SK-P</code> terbit.
+</li><li>
+Anda menekan <b>+PO</b>, memilih supplier, dan mengisi harga. PO dibuka ke supplier dan nomor <code>SK-PO</code> terbit.
+</li><li>
+Surat PO dicetak dan dikirim ke supplier.
+</li><li>
+Barang datang dan dicatat gudang. Tagihannya dibayar Keuangan.
+</li></ol>
+<h2 id="b3">3. Membuat Permintaan Barang</h2>
+<figure><img src="gambar-admin/02_permintaan_barang_buat.png" alt="Buat Permintaan Barang" loading="lazy"></figure>
+<ol><li>
+Buka <b>Transaksi → Permintaan Barang</b>, lalu tekan <b>Buat</b>.
+</li><li>
+Isi <b>Tanggal Pengajuan</b> dan <b>Catatan</b> bila perlu.
+</li><li>
+Di <b>Daftar Barang</b>, pilih barang dari daftar. Barang yang belum terdaftar boleh diketik sebagai barang baru, lalu pilih kategori dan satuannya.
+</li><li>
+Isi <b>Jumlah</b> dan harga perkiraan. Tambah baris dengan <b>+ Tambah Baris</b>, hapus dengan tombol hapus di ujung baris.
+</li><li>
+Centang di kiri baris berarti barang itu dikirim ke pembelian. Hilangkan centangnya untuk barang yang tidak jadi dibeli. Barisnya tetap tersimpan di permintaan.
+</li><li>
+Tekan <b>Simpan Permintaan</b>.
+</li></ol>
+<p>Status pengajuan terlihat di daftar Permintaan Barang: Menunggu Pemeriksa, Menunggu Pimpinan, Disetujui, atau Ditolak. Pengajuan yang ditolak memuat alasannya.</p>
+<h2 id="b4">4. Membuat PO ke supplier (+PO)</h2>
+<figure><img src="gambar-admin/03_purchasing_daftar.png" alt="Daftar Purchasing" loading="lazy"></figure>
+<ol><li>
+Buka <b>Transaksi → Purchasing</b>. PO yang sudah disetujui pimpinan dan belum dibuka punya tombol kuning <b>+PO</b> di kolom Aksi.
+</li><li>
+Tekan <b>+PO</b>. Formulir <b>Lengkapi Purchase Order</b> terbuka.
+</li></ol>
+<figure><img src="gambar-admin/04_buat_po_formulir.png" alt="Formulir Buat PO" loading="lazy"></figure>
+<ol><li>
+Isi:
+<ul><li>
+<b>Harga Satuan</b> tiap barang. Barang yang dipesan ke supplier lain bisa dikeluarkan dengan tombol hapus di barisnya.
+</li><li>
+<b>Supplier:</b> pilih dari daftar. Termin terisi sendiri dari data supplier.
+</li><li>
+Kalau suppliernya <b>perantara</b>, muncul isian <b>Supplier asli</b>: supplier sebenarnya yang menjual barang. Ini hanya keterangan. Hutang dan pembayaran tetap ke perantara.
+</li><li>
+<b>Tanggal Order</b> dan <b>Tanggal Janji Pengiriman.</b> Kalau tanggal janji lewat dan barang belum lengkap, Purchasing mendapat pengingat.
+</li><li>
+<b>Catatan Internal:</b> untuk tim, tidak tercetak.
+</li><li>
+<b>Catatan untuk Surat PO:</b> tercetak di bagian "Note:" Surat PO.
+</li><li>
+<b>PPN</b> dan <b>Pembayaran Awal (Rp)</b> bila ada uang muka.
+</li></ul>
+</li><li>
+Tekan <b>Buat PO Baru</b>.
+</li><li>
+Kalau harganya naik dari yang disetujui pimpinan, PO dikembalikan ke pimpinan untuk disetujui ulang. Ini disengaja.
+</li><li>
+Buka detail PO, lalu tekan <b>Cetak Surat PO</b>. Nomor di surat (contoh <code>005/SK-P/XI/2026</code>) yang nanti ditulis supplier di Surat Jalan.
+</li></ol>
+<p>Revisi PO (ganti harga atau barang) lewat tombol <b>Revisi PO</b> di detail PO, selama barangnya belum mulai datang.</p>
+<h2 id="b5">5. Supplier dan Barang</h2>
+<figure><img src="gambar-admin/06_supplier_tambah.png" alt="Tambah Supplier" loading="lazy"></figure>
+<ul><li>
+<b>Master Data → Supplier → Tambah Supplier:</b> isi nama, kontak, dan termin, lalu tekan <b>Simpan Supplier</b>. Nama otomatis ditulis huruf besar, dan nama yang sama tidak bisa dibuat dua kali.
+</li><li>
+Rekening supplier ditambah di detail supplier. Rekening baru berstatus <b>belum diverifikasi</b>, dan Keuangan hanya bisa mentransfer ke rekening yang sudah diverifikasi pimpinan.
+</li><li>
+Centang <b>Perantara</b> hanya untuk perantara.
+</li><li>
+<b>Master Data → Barang:</b> <b>Tambah Item</b> untuk satu barang, <b>Import / Banyak</b> untuk banyak barang sekaligus dari Excel (hanya lembar pertama yang dibaca, paling banyak 10.000 baris).
+</li></ul>
+<h2 id="b6">6. Yang tidak boleh dilakukan</h2>
+<ul><li>
+Jangan memakai akun orang lain. Satu akun hanya bisa dipakai di satu perangkat sekaligus. Masuk di perangkat lain membuat perangkat pertama keluar.
+</li><li>
+Jangan membuat supplier kembar dengan nama sedikit berbeda (mis. "PT ABC" dan "ABC"). Cari dulu di daftar.
+</li><li>
+Rekening supplier yang berganti: hapus yang lama, tambah yang baru, lalu minta pimpinan memverifikasinya.
+</li></ul></article></main></div>
+<script>
+document.querySelector('header.atas button').addEventListener('click',()=>document.body.classList.toggle('menu-buka'));
+document.querySelectorAll('nav.samping a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-buka')));
+document.querySelectorAll('article img').forEach(i=>i.addEventListener('click',()=>i.classList.toggle('besar')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('img.besar').forEach(i=>i.classList.remove('besar'))});
+</script></body></html>

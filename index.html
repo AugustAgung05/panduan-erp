@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>Beranda - Panduan ERP</title><link rel="stylesheet" href="gaya.css"></head>
+<body><header class="atas"><a href="index.html">Panduan ERP</a><button type="button" aria-label="Menu">Menu</button></header>
+<div class="tata"><nav class="samping"><a href="index.html" class="aktif">Beranda</a><a href="gudang.html">Gudang</a><a href="produksi.html">Produksi</a><a href="keuangan.html">Keuangan dan Akuntansi</a><a href="admin.html">Admin</a><a href="purchasing.html">Purchasing</a><a href="manajer.html">Manajer Operasional</a><a href="pimpinan.html">Pimpinan</a></nav><main><article><h1>Panduan ERP</h1><p>Pilih panduan sesuai akun Anda. Untuk latihan, pakai aplikasi latihan yang diberikan admin. Jangan berlatih di aplikasi kerja.</p><div class="kartu-peran"><a href="gudang.html"><b>Gudang</b>Buka panduan</a><a href="produksi.html"><b>Produksi</b>Buka panduan</a><a href="keuangan.html"><b>Keuangan dan Akuntansi</b>Buka panduan</a><a href="admin.html"><b>Admin</b>Buka panduan</a><a href="purchasing.html"><b>Purchasing</b>Buka panduan</a><a href="manajer.html"><b>Manajer Operasional</b>Buka panduan</a><a href="pimpinan.html"><b>Pimpinan</b>Buka panduan</a></div><h2>Berlaku untuk semua orang</h2><ul><li>
+Alamat aplikasi dan sandi awal diberikan langsung oleh admin, tidak lewat grup chat.
+</li><li>
+Satu akun hanya bisa dipakai di satu perangkat sekaligus. Masuk di perangkat lain membuat perangkat pertama keluar. Dua tab di browser yang sama tetap boleh.
+</li><li>
+Sandi dibuat dan diganti oleh admin di menu Pengguna. Lupa sandi atau curiga sandi diketahui orang lain: lapor admin.
+</li><li>
+Tidak ada tombol hapus untuk dokumen. Salah catat dibatalkan atau direvisi, dan riwayatnya tetap tersimpan.
+</li></ul></article></main></div>
+<script>
+document.querySelector('header.atas button').addEventListener('click',()=>document.body.classList.toggle('menu-buka'));
+document.querySelectorAll('nav.samping a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-buka')));
+document.querySelectorAll('article img').forEach(i=>i.addEventListener('click',()=>i.classList.toggle('besar')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('img.besar').forEach(i=>i.classList.remove('besar'))});
+</script></body></html>

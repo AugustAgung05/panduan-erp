@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>Gudang - Panduan ERP</title><link rel="stylesheet" href="gaya.css"></head>
+<body><header class="atas"><a href="index.html">Panduan ERP</a><button type="button" aria-label="Menu">Menu</button></header>
+<div class="tata"><nav class="samping"><a href="index.html">Beranda</a><a href="gudang.html" class="aktif">Gudang</a><div class="daftar-isi"><a href="#b1">1. Menu yang Anda lihat</a><a href="#b2">2. Mencatat barang datang (Barang Masuk)</a><a href="#b3">3. Surat Jalan belum cocok</a><a href="#b4">4. Kotak kuning stok opname</a><a href="#b5">5. Mengirim barang (Barang Keluar)</a><a href="#b6">6. Melihat stok</a><a href="#b7">7. Stok opname tanggal 28</a><a href="#b8">8. Yang tidak boleh dilakukan</a></div><a href="produksi.html">Produksi</a><a href="keuangan.html">Keuangan dan Akuntansi</a><a href="admin.html">Admin</a><a href="purchasing.html">Purchasing</a><a href="manajer.html">Manajer Operasional</a><a href="pimpinan.html">Pimpinan</a></nav><main><article><h1>Panduan Akun Gudang</h1>
+<p>Sistem ERP. Ditulis 24 Desember 2026, memakai akun dengan hak "Gudang".</p>
+<h2 id="b1">1. Menu yang Anda lihat</h2>
+<p>Sesudah masuk, menu kiri berisi:</p>
+<ul><li>
+<b>Inventori:</b> Barang Masuk, Barang Keluar, Stok, Stok Opname.
+</li><li>
+<b>Laporan:</b> Ringkasan Stok, Riwayat Mutasi (hanya dilihat).
+</li><li>
+<b>Master Data:</b> Barang, Gudang (hanya dilihat).
+</li></ul>
+<p>Angka di samping Barang Masuk dan Barang Keluar adalah jumlah PO atau penjualan yang sedang menunggu Anda. Harga beli dan nilai uang tidak tampil di akun gudang. Itu disengaja.</p>
+<h2 id="b2">2. Mencatat barang datang (Barang Masuk)</h2>
+<figure><img src="gambar-gudang/01_barang_masuk.png" alt="Halaman Barang Masuk" loading="lazy"></figure>
+<p>Pekerjaan paling sering. Lakukan saat barang dan Surat Jalan dari supplier tiba.</p>
+<ol><li>
+Buka <b>Inventori → Barang Masuk</b>.
+</li><li>
+Pilih PO dengan salah satu cara berikut.
+<ul><li>
+Di kotak hijau "Ada ... Purchase Order Siap Diterima", klik kartu PO yang nomornya sama dengan nomor PO di Surat Jalan.
+</li><li>
+Atau tekan tombol hijau <b>+ Barang Masuk</b> di kanan atas, lalu klik PO dari daftar. Daftarnya digulir, tidak ada kotak cari.
+</li></ul>
+</li></ol>
+<figure><img src="gambar-gudang/02_pilih_po.png" alt="Daftar PO" loading="lazy"></figure>
+<ol><li>
+Pastikan nomor di kotak <b>Purchase Order Terpilih</b> dan kotak <b>No. PO</b> sama dengan nomor PO yang ditulis supplier di Surat Jalan (contoh <code>005/SK-P/XI/2026</code>). Kalau salah pilih, tekan <b>Batal/ Ganti PO</b>.
+</li><li>
+Isi tabel barang:
+<ul><li>
+<b>Di Surat Jalan:</b> angka yang tertulis di kertas.
+</li><li>
+<b>Akan Diterima:</b> jumlah yang benar-benar datang dan sudah Anda hitung.
+</li><li>
+Contoh: kertas menulis 20, yang datang 18. Isi 20 dan 18. Surat Jalan itu ditandai "belum cocok" (lihat bagian 3).
+</li><li>
+Barang yang tidak datang di kiriman ini: isi 0.
+</li></ul>
+</li></ol>
+<figure><img src="gambar-gudang/03_form_po.png" alt="Formulir Barang Masuk" loading="lazy"></figure>
+<ol><li>
+<b>No. Surat Jalan Supplier:</b> nomor di kertas Surat Jalan. Boleh kosong, paling panjang 50 huruf.
+</li><li>
+Dua tanggal, isinya berbeda:
+<ul><li>
+<b>Tanggal Surat Jalan:</b> tanggal yang tertulis di kertas dari supplier.
+</li><li>
+<b>Tanggal Barang Datang:</b> hari barangnya sampai di gudang, biasanya hari ini. Kalau lupa mencatat kemarin, mundurkan tanggalnya.
+</li><li>
+Contoh: supplier menulis Surat Jalan tanggal 20, truknya sampai tanggal 22. Isi Tanggal Surat Jalan 20 dan Tanggal Barang Datang 22.
+</li></ul>
+</li><li>
+<b>Foto Surat Jalan</b> (wajib): tekan kotaknya. Di HP kamera langsung terbuka. Foto otomatis dikecilkan, lalu muncul tulisan hijau "Siap dikirim". Yang diterima hanya foto (JPG, PNG, WebP).
+</li><li>
+<b>Gudang Penyimpanan:</b> gudang tempat barang disimpan.
+</li><li>
+Kalau muncul <b>kotak kuning</b> "Barang ini sudah ikut dihitung saat stok opname?", baca bagian 4.
+</li><li>
+Tekan <b>Simpan</b>. Periksa ringkasannya, lalu tekan <b>Ya, Simpan</b>.
+<ul><li>
+<ul><li>
+Kalau barang yang datang kurang dari pesanan, sistem bertanya sisanya bagaimana:
+<ul><li>
+<b>Sisa Menyusul:</b> sisanya akan datang di hari lain, PO tetap terbuka. Ini pilihan bawaan.
+</li><li>
+<b>Tutup Sisa:</b> sisanya tidak akan dikirim, PO dianggap selesai, dan Purchasing diberi tahu.
+</li></ul>
+</li><li>
+Tekan <b>Periksa Lagi</b> kalau ada yang salah.
+</li></ul>
+</li></ul>
+</li></ol>
+<p>Kalau ada isian yang ditolak, formulir kembali beserta isiannya dan fotonya. Betulkan yang ditandai merah, lalu simpan lagi. Pengecualian: kalau PO itu baru saja diterima dari HP atau tab lain, foto tidak dipasang lagi. Muat ulang halaman dan periksa sisa barangnya dulu, supaya barang tidak tercatat dua kali.</p>
+<h2 id="b3">3. Surat Jalan belum cocok</h2>
+<p>Kalau angka di kertas berbeda dengan yang datang, Surat Jalan itu muncul di kotak kuning "Surat Jalan Belum Cocok" di halaman Barang Masuk.</p>
+<ul><li>
+Klik kartunya untuk membuka rinciannya.
+</li><li>
+<b>Lengkapi Surat Jalan:</b> sisa barang dari Surat Jalan yang SAMA menyusul datang. Isi jumlah yang baru datang di situ. Jangan membuat Barang Masuk baru dengan nomor Surat Jalan yang sama.
+</li><li>
+<b>Tutup Selisih:</b> hanya untuk akun yang berhak (pimpinan), misalnya kalau supplier memastikan sisanya tidak dikirim.
+</li><li>
+Selama masih ada Surat Jalan belum cocok, stok opname tidak bisa diselesaikan.
+</li></ul>
+<h2 id="b4">4. Kotak kuning stok opname</h2>
+<p>Muncul hanya kalau Anda mencatat barang dengan tanggal <b>sebelum atau sama dengan</b> tanggal stok opname yang sudah menghitung barang itu. Contohnya barang datang tanggal 27, stok dihitung tanggal 28, dan barang baru dicatat tanggal 29.</p>
+<p>Sistem bertanya: <b>"Barang ini sudah ikut dihitung saat stok opname?"</b></p>
+<ul><li>
+<b>Sudah ikut dihitung.</b> Barangnya sudah di rak waktu dihitung. Stok tidak ditambah lagi, karena hasil hitungan sudah memuatnya. PO tetap tercatat datang.
+</li><li>
+<b>Belum ikut dihitung.</b> Barangnya belum di rak waktu dihitung (datang sesudahnya, atau terlewat). Stok ditambah seperti biasa.
+</li></ul>
+<p>Contoh: stok lama 35 lembar. Tanggal 27 datang 5 lembar, lupa dicatat. Tanggal 28 dihitung: di rak ada 40. Tanggal 29 dicatat, pilih <b>Sudah ikut dihitung</b>: stok tetap 40, sama dengan isi rak.</p>
+<p>Kenapa tetap dicatat walau stoknya sudah benar? Karena tanpa catatan Barang Masuk, PO plat itu tetap "belum datang", dan Keuangan tidak bisa membayar supplier.</p>
+<figure><img src="gambar-gudang/kotak_kuning.png" alt="Kotak kuning" loading="lazy"></figure>
+<p>Di Barang Keluar pertanyaannya: <b>"Barang ini sudah keluar saat stok opname?"</b> Sudah keluar = stok tidak dikurangi lagi. Belum keluar = stok dikurangi.</p>
+<h2 id="b5">5. Mengirim barang (Barang Keluar)</h2>
+<ol><li>
+Buka <b>Inventori → Barang Keluar</b>. Kotak merah "Ada ... Penjualan Siap Dikirim" berisi penjualan yang menunggu dikirim; klik kartunya untuk melihat barangnya.
+</li><li>
+Untuk mengirim, tekan tombol <b>+ Barang Keluar</b> di kanan atas, lalu pilih penjualannya di kotak <b>PO Customer</b>. Daftar barang terisi sendiri dari penjualan itu.
+</li><li>
+Pilih gudang asal tiap barang dan periksa jumlahnya. Stok tidak bisa minus: kalau stok di gudang itu kurang, sistem menolak dengan pesan.
+</li><li>
+Tekan <b>Simpan</b>. Surat Jalan terbit dan bisa dicetak dari rinciannya.
+</li></ol>
+<figure><img src="gambar-gudang/05_barang_keluar.png" alt="Barang Keluar" loading="lazy"></figure>
+<h2 id="b6">6. Melihat stok</h2>
+<p><b>Inventori → Stok</b> menampilkan jumlah barang per gudang. Cari dengan kotak "Cari nama / kode item..." di atas tabel.</p>
+<figure><img src="gambar-gudang/07_stok.png" alt="Stok" loading="lazy"></figure>
+<p>Laporan per periode ada di <b>Laporan → Ringkasan Stok</b> dan <b>Riwayat Mutasi</b>.</p>
+<h2 id="b7">7. Stok opname tanggal 28</h2>
+<p>Buku ditutup dan stok dihitung setiap tanggal 28. Yang dihitung hanya barang yang sudah ada di gudang. Barang yang belum datang tidak ikut dihitung, walaupun sudah dipesan atau dibayar.</p>
+<ol><li>
+Buka <b>Inventori → Stok Opname</b>, tekan <b>Buat Opname</b>.
+</li><li>
+Pilih <b>Gudang</b>, isi <b>Tanggal Opname</b> dan Catatan bila perlu, lalu tekan <b>Buat &amp; Muat Stok</b>.
+</li><li>
+Di rinciannya, isi jumlah fisik setiap barang: <b>Good</b> (barang bagus) dan <b>Reject</b> (rusak, tidak dihitung sebagai stok). Kolom <b>Selisih</b> menunjukkan beda hitungan dengan catatan sistem.
+</li></ol>
+<figure><img src="gambar-gudang/10_opname_selesai.png" alt="Detail Stok Opname" loading="lazy"></figure>
+<ol><li>
+Tekan <b>Selesaikan</b> kalau semua sudah dihitung. Stok sistem disesuaikan dengan hasil hitungan.
+</li></ol>
+<h2 id="b8">8. Yang tidak boleh dilakukan</h2>
+<ul><li>
+Jangan mencatat barang yang belum benar-benar datang.
+</li><li>
+Jangan mengetik nomor Surat Jalan yang sama dua kali. Sisa yang menyusul dicatat lewat Lengkapi Surat Jalan.
+</li><li>
+Jangan memakai akun orang lain. Satu akun hanya bisa dipakai di satu perangkat sekaligus.
+</li><li>
+Salah catat yang sudah tersimpan tidak bisa Anda hapus sendiri. Laporkan ke pimpinan untuk Batalkan Penerimaan atau Revisi Data.
+</li></ul></article></main></div>
+<script>
+document.querySelector('header.atas button').addEventListener('click',()=>document.body.classList.toggle('menu-buka'));
+document.querySelectorAll('nav.samping a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-buka')));
+document.querySelectorAll('article img').forEach(i=>i.addEventListener('click',()=>i.classList.toggle('besar')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('img.besar').forEach(i=>i.classList.remove('besar'))});
+</script></body></html>

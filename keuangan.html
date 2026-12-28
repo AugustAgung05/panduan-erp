@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>Keuangan dan Akuntansi - Panduan ERP</title><link rel="stylesheet" href="gaya.css"></head>
+<body><header class="atas"><a href="index.html">Panduan ERP</a><button type="button" aria-label="Menu">Menu</button></header>
+<div class="tata"><nav class="samping"><a href="index.html">Beranda</a><a href="gudang.html">Gudang</a><a href="produksi.html">Produksi</a><a href="keuangan.html" class="aktif">Keuangan dan Akuntansi</a><div class="daftar-isi"><a href="#b1">1. Menu yang Anda lihat</a><a href="#b2">2. Alur uang keluar dalam satu gambaran</a><a href="#b3">3. Membuat Permintaan Barang (PO ke supplier)</a><a href="#b4">4. Belanja Kas Kecil</a><a href="#b5">5. Mencatat pembayaran (Pembayaran)</a><a href="#b6">6. Hutang Awal (bon lama)</a><a href="#b7">7. Bank, Giro, dan Voucher</a><a href="#b8">8. Akuntansi</a><a href="#b9">9. Tutup buku tanggal 28</a><a href="#b10">10. Yang tidak boleh dilakukan</a></div><a href="admin.html">Admin</a><a href="purchasing.html">Purchasing</a><a href="manajer.html">Manajer Operasional</a><a href="pimpinan.html">Pimpinan</a></nav><main><article><h1>Panduan Akun Keuangan dan Akuntansi</h1>
+<p>Sistem ERP. Ditulis 24 Desember 2026 dari layar uji, memakai akun dengan hak "Keuangan dan Akuntansi". Angka di gambar adalah data contoh, bukan data perusahaan.</p>
+<h2 id="b1">1. Menu yang Anda lihat</h2>
+<ul><li>
+<b>Dashboard</b>
+</li><li>
+<b>Inventori:</b> Stok, Stok Opname (hanya dilihat).
+</li><li>
+<b>Transaksi:</b> Purchasing (dilihat dan isi Laporan Belanja Kas Kecil), Permintaan Barang, Belanja Kas Kecil.
+</li><li>
+<b>Finance:</b> Bank, Pembayaran (dengan Cash, Transfer, Rekap Mingguan, Giro, Hutang Awal), Voucher.
+</li><li>
+<b>Akuntansi:</b> Dashboard Keuangan, Saldo Awal Akun, Akun, Jurnal Umum, Buku Besar, Neraca Lajur, Tutup Buku, Laba-Rugi, Neraca.
+</li><li>
+<b>Laporan:</b> Laporan Pembelian, Ringkasan Stok, Riwayat Mutasi.
+</li><li>
+<b>Master Data:</b> Barang (dilihat, dengan harga beli), Bank Perusahaan, Supplier (dilihat).
+</li></ul>
+<p>Angka merah atau kuning di samping menu adalah jumlah dokumen yang menunggu.</p>
+<h2 id="b2">2. Alur uang keluar dalam satu gambaran</h2>
+<p>Pembelian ke supplier (PO):</p>
+<ol><li>
+Anda atau Admin membuat <b>Permintaan Barang</b>.
+</li><li>
+Manajer memeriksa, lalu pimpinan menyetujui. Nomor <code>SK-P</code> terbit.
+</li><li>
+Admin (PO internal) atau Purchasing (PO lewat perantara) membuat PO ke supplier.
+</li><li>
+Barang datang dan dicatat gudang.
+</li><li>
+Tagihan supplier muncul di <b>Pembayaran</b>, lalu Anda mencatat pembayarannya.
+</li></ol>
+<p>Belanja langsung (Kas Kecil):</p>
+<ol><li>
+Anda membuat <b>Belanja Kas Kecil</b>.
+</li><li>
+Manajer memeriksa, lalu pimpinan menyetujui. Nomor <code>SK-KK</code> terbit.
+</li><li>
+Anda mencairkan uangnya di <b>Pembayaran</b>.
+</li><li>
+Sesudah belanja, Anda mengisi <b>Laporan Belanja</b>, yaitu apa yang benar-benar dibeli beserta notanya.
+</li></ol>
+<h2 id="b3">3. Membuat Permintaan Barang (PO ke supplier)</h2>
+<figure><img src="gambar-keuangan/02_permintaan_barang_buat.png" alt="Buat Permintaan Barang" loading="lazy"></figure>
+<ol><li>
+Buka <b>Transaksi → Permintaan Barang</b>, lalu tekan <b>Buat</b>.
+</li><li>
+Isi <b>Tanggal Pengajuan</b> dan <b>Catatan</b> bila perlu.
+</li><li>
+Di <b>Daftar Barang</b>, pilih barang dari daftar. Barang yang belum ada boleh diketik sebagai barang baru, lalu pilih kategori dan satuannya.
+</li><li>
+Isi <b>Jumlah</b> dan harga perkiraan. Tambah baris dengan <b>+ Tambah Baris</b>.
+</li><li>
+Centang di kiri baris berarti barang itu dikirim ke pembelian. Hilangkan centangnya bila barang itu tidak jadi dibeli. Barisnya tetap tersimpan di permintaan.
+</li><li>
+Tekan <b>Simpan Permintaan</b>. Pengajuan menunggu pemeriksaan Manajer.
+</li></ol>
+<h2 id="b4">4. Belanja Kas Kecil</h2>
+<figure><img src="gambar-keuangan/04_belanja_kas_kecil_buat.png" alt="Buat Belanja Kas Kecil" loading="lazy"></figure>
+<ol><li>
+Buka <b>Transaksi → Belanja Kas Kecil</b>, lalu tekan <b>Buat</b>. Isiannya sama dengan Permintaan Barang. Supplier atau toko boleh kosong.
+</li><li>
+Tekan <b>Simpan Permintaan</b>. Pengajuan menunggu Manajer, lalu pimpinan.
+</li><li>
+Sesudah disetujui, cairkan uangnya di <b>Pembayaran</b> (bagian 5).
+</li><li>
+Sesudah belanja, buka Kas Kecil itu dari daftar Purchasing atau Belanja Kas Kecil, lalu isi <b>Laporan Belanja</b>: barang yang benar-benar dibeli, harga sebenarnya, toko, dan foto atau PDF notanya (paling besar 5 MB per berkas). Kalau sudah pernah diisi, tombolnya bernama <b>Revisi Belanja</b>.
+</li></ol>
+<figure><img src="gambar-keuangan/06_laporan_belanja_formulir.png" alt="Laporan Belanja" loading="lazy"></figure>
+<p>Kalau belanja sebenarnya lebih kecil dari uang yang dicairkan, sisanya tercatat sebagai kembalian. Kalau lebih besar, tercatat sebagai kekurangan.</p>
+<h2 id="b5">5. Mencatat pembayaran (Pembayaran)</h2>
+<figure><img src="gambar-keuangan/07_pembayaran_utang.png" alt="Pembayaran" loading="lazy"></figure>
+<ol><li>
+Buka <b>Finance → Pembayaran</b>, lalu pilih tab <b>Pembelian</b>. Kotak di atas meringkas Purchase Order, Kas Kecil belum cair, dan Hutang Awal yang belum lunas.
+</li><li>
+Tekan <b>Lihat detail</b> di baris yang akan dibayar. Jendela detail menunjukkan total tagihan, yang sudah dibayar, dan sisa.
+</li><li>
+Tekan <b>Catat Bayar</b>.
+</li></ol>
+<figure><img src="gambar-keuangan/02_catat_bayar.png" alt="Catat Pembayaran" loading="lazy"></figure>
+<ol><li>
+Isi:
+<ul><li>
+<b>Bank Perusahaan (Asal Dana):</b> rekening atau kas yang mengeluarkan uang (wajib).
+</li><li>
+<b>Metode Pembayaran:</b> Tunai, Transfer, atau Giro.
+</li><li>
+<b>Biaya Admin Transfer:</b> Gratis, Rp 2.500, Rp 6.500, atau Lainnya. Biaya ini keluar dari rekening yang sama dan tidak mengurangi tagihan supplier.
+</li><li>
+<b>Nominal Pembayaran:</b> boleh sebagian (cicilan).
+</li><li>
+<b>Bukti Transfer:</b> foto JPG, PNG, atau WebP, paling besar 2 MB (tidak wajib, tapi sebaiknya selalu dilampirkan).
+</li></ul>
+</li><li>
+Tekan <b>Simpan</b>. Pembayaran otomatis tercatat di buku kas rekening itu.
+</li></ol>
+<p>Transfer hanya bisa dicatat ke rekening supplier yang sudah diverifikasi pimpinan. Kalau rekening supplier belum diverifikasi, minta pimpinan memverifikasinya di menu Supplier.</p>
+<p>Salah catat? Buka detailnya, lalu pakai tombol revisi pembayaran di Riwayat Pembayaran. Pembayaran tidak dihapus. Pembatalannya tercatat sebagai baris lawan supaya riwayatnya tetap ada.</p>
+<h2 id="b6">6. Hutang Awal (bon lama)</h2>
+<figure><img src="gambar-keuangan/09_hutang_awal.png" alt="Hutang Awal" loading="lazy"></figure>
+<p><b>Finance → Hutang Awal</b> berisi bon supplier yang belum lunas saat sistem mulai dipakai. Bon dimasukkan Super Admin, lalu disahkan pimpinan. Anda membayarnya lewat <b>Pembayaran</b> seperti tagihan biasa.</p>
+<p>Nomor bon yang sama dari supplier yang sama di tahun yang sama ditolak, karena hampir pasti bon itu sudah tercatat. Pesannya menyebut tanggal bon yang sudah ada. Kalau kertasnya memang bon lain dengan nomor kembar, tulis nomornya dengan pembeda, misalnya <code>001-B</code>.</p>
+<h2 id="b7">7. Bank, Giro, dan Voucher</h2>
+<ul><li>
+<b>Finance → Bank:</b> saldo setiap rekening dan kas. Klik kartunya untuk melihat mutasinya, dan tekan <b>Cetak PDF</b> untuk mencetak.
+</li><li>
+<b>Giro:</b> daftar giro yang belum cair.
+</li><li>
+<b>Rekap Mingguan:</b> ringkasan uang masuk dan keluar per minggu (Senin sampai Minggu).
+</li><li>
+<b>Voucher:</b> tekan <b>Buat Voucher</b>, isi Tanggal dan rinciannya (Keterangan dan Jumlah), lalu tekan <b>Simpan</b>. Voucher bisa dicetak.
+</li><li>
+<b>Master Data → Bank Perusahaan:</b> menambah atau mengubah rekening perusahaan.
+</li></ul>
+<h2 id="b8">8. Akuntansi</h2>
+<p>Periode akuntansi berjalan dari <b>tanggal 29 sampai tanggal 28</b>. Contoh: periode Desember 2026 = 29 November sampai 28 Desember 2026. Tanggal 30 Desember sudah masuk periode Januari.</p>
+<p>Jurnal fase 1 dibuat manual atau lewat impor Excel. Sistem belum membuat jurnal otomatis dari transaksi.</p>
+<ul><li>
+<b>Saldo Awal Akun:</b> isi saldo setiap akun pada tanggal mulai buku, lalu tekan <b>Simpan Saldo Awal</b>.
+</li><li>
+<b>Jurnal Umum:</b>
+<ul><li>
+<b>Single Jurnal:</b> satu akun debit dan satu akun kredit. Isi Tanggal Transaksi, Uraian, akun debit, akun kredit, dan Nominal, lalu tekan <b>Simpan Jurnal Permanen</b>.
+</li><li>
+<b>Multi Jurnal:</b> banyak baris. Total debit wajib sama dengan total kredit.
+</li><li>
+<b>Impor Excel:</b> hanya lembar PERTAMA berkas yang dibaca, paling banyak 10.000 baris. Berkas yang lebih besar dipecah dulu.
+</li><li>
+Salah jurnal dikoreksi lewat Jurnal Balik atau Edit Jurnal, bukan dihapus.
+</li></ul>
+</li><li>
+<b>Buku Besar:</b> pilih akun dan rentang tanggal.
+</li><li>
+<b>Neraca Lajur, Laba-Rugi, Neraca:</b> laporan. Laba-Rugi dan Neraca punya tombol <b>Cetak</b>.
+</li><li>
+<b>Akun:</b> bagan akun SK, sama dengan daftar akun Anda (D_AKUN_01).
+</li></ul>
+<figure><img src="gambar-keuangan/16_jurnal.png" alt="Jurnal Umum" loading="lazy"></figure>
+<h2 id="b9">9. Tutup buku tanggal 28</h2>
+<figure><img src="gambar-keuangan/19_tutup_buku.png" alt="Tutup Buku" loading="lazy"></figure>
+<p>Urutannya:</p>
+<ol><li>
+Tanggal 28, gudang menyelesaikan stok opname.
+</li><li>
+Catat nilai persediaan hasil opname ke akun <b>1-123 Persediaan Barang Akhir</b> lewat Jurnal Umum. Halaman Tutup Buku membaca angkanya dari akun itu.
+</li><li>
+Buka <b>Akuntansi → Tutup Buku</b>. Pilih Bulan dan Tahun. Periksa <b>Selisih buku besar</b>. Kalau sudah seimbang, tekan <b>Tutup &amp; Kunci Periode</b>.
+</li><li>
+Sesudah dikunci, jurnal di periode itu tidak bisa diubah lagi. Saldo dibawa ke periode berikutnya secara otomatis.
+</li></ol>
+<p>Isi persediaan akhir SEBELUM menutup. Membetulkan periode yang sudah ditutup berarti membuka kembali semua periode sesudahnya satu per satu.</p>
+<h2 id="b10">10. Yang tidak boleh dilakukan</h2>
+<ul><li>
+Jangan memakai akun orang lain. Satu akun hanya bisa dipakai di satu perangkat sekaligus. Masuk di perangkat lain membuat perangkat pertama keluar.
+</li><li>
+Jangan mengirim sandi lewat grup chat.
+</li><li>
+Anda tidak bisa mengesahkan Hutang Awal atau memverifikasi rekening supplier. Itu sengaja: yang membayar tidak boleh sekaligus mengesahkan.
+</li><li>
+Bukti bayar dan nota tidak disimpan di browser. Setiap kali dibuka, berkasnya diambil lagi dari server.
+</li></ul></article></main></div>
+<script>
+document.querySelector('header.atas button').addEventListener('click',()=>document.body.classList.toggle('menu-buka'));
+document.querySelectorAll('nav.samping a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-buka')));
+document.querySelectorAll('article img').forEach(i=>i.addEventListener('click',()=>i.classList.toggle('besar')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('img.besar').forEach(i=>i.classList.remove('besar'))});
+</script></body></html>

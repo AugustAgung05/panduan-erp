@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>Purchasing - Panduan ERP</title><link rel="stylesheet" href="gaya.css"></head>
+<body><header class="atas"><a href="index.html">Panduan ERP</a><button type="button" aria-label="Menu">Menu</button></header>
+<div class="tata"><nav class="samping"><a href="index.html">Beranda</a><a href="gudang.html">Gudang</a><a href="produksi.html">Produksi</a><a href="keuangan.html">Keuangan dan Akuntansi</a><a href="admin.html">Admin</a><a href="purchasing.html" class="aktif">Purchasing</a><div class="daftar-isi"><a href="#b1">1. Menu yang Anda lihat</a><a href="#b2">2. Membuat PO lewat perantara (+PO)</a><a href="#b3">3. Supplier</a><a href="#b4">4. Yang tidak boleh dilakukan</a></div><a href="manajer.html">Manajer Operasional</a><a href="pimpinan.html">Pimpinan</a></nav><main><article><h1>Panduan Akun Purchasing</h1>
+<p>Sistem ERP. Ditulis 24 Desember 2026 dari layar uji, memakai akun dengan hak "Purchasing". Angka di gambar adalah data contoh.</p>
+<h2 id="b1">1. Menu yang Anda lihat</h2>
+<ul><li>
+<b>Inventori:</b> Barang Masuk (hanya dilihat).
+</li><li>
+<b>Transaksi:</b> Purchasing, Permintaan Barang (dilihat).
+</li><li>
+<b>Master Data:</b> Barang (dilihat, dengan harga beli), Supplier.
+</li></ul>
+<p>Tugas Anda: membuat PO untuk pembelian <b>lewat perantara</b> (perantara), dan mengurus data supplier. PO internal, yaitu pembelian langsung ke supplier atau toko, dibuat Admin.</p>
+<h2 id="b2">2. Membuat PO lewat perantara (+PO)</h2>
+<figure><img src="gambar-purchasing/01_purchasing_daftar.png" alt="Daftar Purchasing" loading="lazy"></figure>
+<ol><li>
+Buka <b>Transaksi → Purchasing</b>. PO yang sudah disetujui pimpinan dan belum dibuka punya tombol kuning <b>+PO</b>.
+</li><li>
+Tekan <b>+PO</b> pada PO yang akan dibeli lewat perantara.
+</li></ol>
+<figure><img src="gambar-purchasing/02_buat_po_skbu.png" alt="Formulir Buat PO lewat perantara" loading="lazy"></figure>
+<ol><li>
+Isian <b>Supplier</b> hanya menawarkan supplier perantara. Di bawahnya tertulis "Akun Anda hanya untuk PO lewat perantara". Itu disengaja.
+</li><li>
+Isi <b>Supplier asli</b>: supplier sebenarnya yang menjual barang. Daftarnya berisi semua supplier. Isian ini hanya keterangan. Hutang dan pembayaran tetap ke perantara.
+</li><li>
+Isi harga, <b>Tanggal Order</b>, <b>Tanggal Janji Pengiriman</b>, <b>PPN</b>, dan catatan, sama seperti PO biasa.
+</li><li>
+Tekan <b>Buat PO Baru</b>. Kalau harganya naik dari yang disetujui pimpinan, PO dikembalikan ke pimpinan untuk disetujui ulang.
+</li><li>
+Buka detail PO, lalu tekan <b>Cetak Surat PO</b>.
+</li></ol>
+<p>Kalau ternyata PO itu PO internal (bukan lewat perantara), tekan <b>Batal</b> dan serahkan ke Admin. Kalau Anda mencoba menyimpan dengan supplier biasa, sistem menolak dengan pesan "Akun Anda hanya boleh membuat PO lewat perantara".</p>
+<p>Revisi, pembatalan, dan cetak Surat PO hanya bisa untuk PO lewat perantara. PO internal hanya bisa Anda lihat.</p>
+<h2 id="b3">3. Supplier</h2>
+<figure><img src="gambar-purchasing/04_supplier_tambah.png" alt="Tambah Supplier" loading="lazy"></figure>
+<ul><li>
+<b>Master Data → Supplier → Tambah Supplier:</b> isi data, lalu tekan <b>Simpan Supplier</b>. Nama otomatis huruf besar, dan nama yang sama tidak bisa dibuat dua kali.
+</li><li>
+Rekening baru berstatus belum diverifikasi sampai pimpinan memverifikasinya. Transfer hanya bisa ke rekening yang sudah diverifikasi.
+</li></ul>
+<h2 id="b4">4. Yang tidak boleh dilakukan</h2>
+<ul><li>
+Jangan memakai akun orang lain. Satu akun hanya bisa dipakai di satu perangkat sekaligus.
+</li><li>
+Anda tidak bisa menyetujui PO, termasuk PO yang Anda buat sendiri.
+</li></ul></article></main></div>
+<script>
+document.querySelector('header.atas button').addEventListener('click',()=>document.body.classList.toggle('menu-buka'));
+document.querySelectorAll('nav.samping a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-buka')));
+document.querySelectorAll('article img').forEach(i=>i.addEventListener('click',()=>i.classList.toggle('besar')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('img.besar').forEach(i=>i.classList.remove('besar'))});
+</script></body></html>

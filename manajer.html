@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>Manajer Operasional - Panduan ERP</title><link rel="stylesheet" href="gaya.css"></head>
+<body><header class="atas"><a href="index.html">Panduan ERP</a><button type="button" aria-label="Menu">Menu</button></header>
+<div class="tata"><nav class="samping"><a href="index.html">Beranda</a><a href="gudang.html">Gudang</a><a href="produksi.html">Produksi</a><a href="keuangan.html">Keuangan dan Akuntansi</a><a href="admin.html">Admin</a><a href="purchasing.html">Purchasing</a><a href="manajer.html" class="aktif">Manajer Operasional</a><div class="daftar-isi"><a href="#b1">1. Menu yang Anda lihat</a><a href="#b2">2. Memeriksa pengajuan</a><a href="#b3">3. Supplier</a><a href="#b4">4. Yang tidak boleh dilakukan</a></div><a href="pimpinan.html">Pimpinan</a></nav><main><article><h1>Panduan Akun Manajer Operasional</h1>
+<p>Sistem ERP. Ditulis 24 Desember 2026 dari layar uji, memakai akun dengan hak "Manajer Operasional". Angka di gambar adalah data contoh.</p>
+<h2 id="b1">1. Menu yang Anda lihat</h2>
+<ul><li>
+<b>Dashboard</b>
+</li><li>
+<b>Inventori:</b> Stok.
+</li><li>
+<b>Transaksi:</b> Purchasing, Permintaan Barang, Belanja Kas Kecil.
+</li><li>
+<b>Master Data:</b> Barang (dilihat), Supplier.
+</li></ul>
+<p>Tugas Anda di fase 1: <b>memeriksa setiap pengajuan</b> (PO dan Kas Kecil) sebelum sampai ke pimpinan. Apakah barangnya memang perlu? Apakah jumlah dan harganya masuk akal?</p>
+<h2 id="b2">2. Memeriksa pengajuan</h2>
+<ol><li>
+Buka <b>Transaksi → Purchasing</b> (PO), atau <b>Belanja Kas Kecil</b> (Kas Kecil). Angka di samping menu adalah jumlah yang menunggu.
+</li><li>
+Tekan <b>Detail</b> pada pengajuan berstatus <b>Menunggu Pemeriksa</b>.
+</li></ol>
+<figure><img src="gambar-manajer/02_detail_po_menunggu_pemeriksa.png" alt="Detail pengajuan" loading="lazy"></figure>
+<ol><li>
+Periksa barang, jumlah, harga perkiraan, dan catatannya.
+</li><li>
+Pilih salah satu:
+<ul><li>
+<b>Setujui, Teruskan ke Pimpinan:</b> pengajuan lolos pemeriksaan dan menunggu pimpinan. Muncul pertanyaan "Teruskan pengajuan ini ke pimpinan?". Tekan <b>Ya, Lanjutkan</b>.
+</li><li>
+<b>Tolak:</b> isi alasannya. Pengajuan yang ditolak tetap terlihat oleh pimpinan dan pengaju, beserta alasannya. Pengaju bisa memperbaikinya lalu mengajukan ulang.
+</li></ul>
+</li></ol>
+<figure><img src="gambar-manajer/03_teruskan_ke_bos_jendela.png" alt="Konfirmasi teruskan" loading="lazy"></figure>
+<ol><li>
+Sesudah diteruskan, statusnya menjadi <b>Menunggu Pimpinan</b>. Riwayat di detail mencatat siapa memeriksa dan kapan.
+</li></ol>
+<p>Anda tidak menyetujui akhir. Itu disengaja: yang memeriksa tidak sekaligus menyetujui.</p>
+<h2 id="b3">3. Supplier</h2>
+<p><b>Master Data → Supplier:</b> Anda boleh menambah dan mengubah supplier. Rekening baru tetap harus diverifikasi pimpinan sebelum bisa ditransfer.</p>
+<h2 id="b4">4. Yang tidak boleh dilakukan</h2>
+<ul><li>
+Jangan memakai akun orang lain. Satu akun hanya bisa dipakai di satu perangkat sekaligus.
+</li><li>
+Jangan meneruskan pengajuan yang belum Anda baca isinya. Pimpinan mengandalkan pemeriksaan Anda.
+</li></ul></article></main></div>
+<script>
+document.querySelector('header.atas button').addEventListener('click',()=>document.body.classList.toggle('menu-buka'));
+document.querySelectorAll('nav.samping a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-buka')));
+document.querySelectorAll('article img').forEach(i=>i.addEventListener('click',()=>i.classList.toggle('besar')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('img.besar').forEach(i=>i.classList.remove('besar'))});
+</script></body></html>
