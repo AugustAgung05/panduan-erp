@@ -1,11 +1,14 @@
 
 :root{--hijau:#1f5a39;--hijau2:#2e7d51;--abu:#46564d;--garis:#e1e8e4;--latar:#f7f9f8;--kartu:#fff;--teks:#1d2a23}
-@media (prefers-color-scheme:dark){:root{--latar:#0f1a14;--kartu:#16231c;--teks:#e3ebe6;--abu:#a9b8af;--garis:#2a3a31}}
+:root[data-tema=gelap]{--hijau2:#6fbf8e;--latar:#0f1a14;--kartu:#16231c;--teks:#e3ebe6;--abu:#a9b8af;--garis:#2a3a31}
+@media (prefers-color-scheme:dark){:root:not([data-tema=terang]){--hijau2:#6fbf8e;--latar:#0f1a14;--kartu:#16231c;--teks:#e3ebe6;--abu:#a9b8af;--garis:#2a3a31}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--latar);color:var(--teks)}
-a{color:var(--hijau2)}header.atas{position:sticky;top:0;z-index:5;background:var(--hijau);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
-header.atas a{color:#fff;text-decoration:none;font-weight:700}header.atas button{margin-left:auto;background:transparent;border:1px solid #ffffff66;color:#fff;border-radius:8px;padding:6px 10px;font:inherit}
-.tata{display:flex;max-width:1200px;margin:0 auto}
+a{color:var(--hijau2)}header.atas{position:sticky;top:0;z-index:5;background:var(--hijau);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 16px}
+header.atas a{color:#fff;text-decoration:none;font-weight:700;margin-right:auto}
+header.atas button{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid #ffffff66;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+header.atas button:hover{background:#ffffff1f}header.atas svg{width:18px;height:18px;flex:none}
+.tata{display:flex;max-width:1500px;margin:0 auto}
 nav.samping{width:250px;flex:none;padding:20px 12px;position:sticky;top:52px;align-self:flex-start;max-height:calc(100vh - 52px);overflow:auto}
 nav.samping a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--teks)}
 nav.samping a.aktif{background:var(--hijau);color:#fff}nav.samping a:hover:not(.aktif){background:var(--garis)}
@@ -15,12 +18,17 @@ article{background:var(--kartu);border:1px solid var(--garis);border-radius:14px
 h1{font-size:26px;margin:0 0 8px;color:var(--hijau2)}h2{font-size:20px;margin:32px 0 10px;padding-top:8px;border-top:1px solid var(--garis);scroll-margin-top:64px}
 figure{margin:14px 0}img{max-width:100%;height:auto;border:1px solid var(--garis);border-radius:10px;cursor:zoom-in;display:block}
 img.besar{position:fixed;inset:0;margin:auto;max-width:96vw;max-height:94vh;z-index:20;cursor:zoom-out;box-shadow:0 0 0 100vmax #000c}
+.langkah{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start;margin:14px 0}
+.langkah .teks>:first-child{margin-top:0}
+.langkah .gambar{position:sticky;top:64px}.langkah .gambar figure{margin:0 0 12px}
 code{background:var(--garis);padding:1px 6px;border-radius:6px;font-size:.9em}
 .tabel{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid var(--garis);padding:8px;text-align:left}th{background:var(--garis)}
 .kartu-peran{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}
 .kartu-peran a{display:block;padding:16px;border:1px solid var(--garis);border-radius:12px;text-decoration:none;color:var(--teks);background:var(--kartu)}
 .kartu-peran a b{display:block;color:var(--hijau2);font-size:18px}
 li{margin:4px 0}
+@media (min-width:861px){body.nav-tutup nav.samping{display:none}}
+@media (max-width:1100px){.langkah{grid-template-columns:minmax(0,1fr)}.langkah .gambar{position:static;order:-1}}
+@media (min-width:861px) and (max-width:1100px){body.nav-tutup .langkah{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}body.nav-tutup .langkah .gambar{position:sticky;order:0}}
 @media (max-width:860px){nav.samping{display:none;position:fixed;top:52px;left:0;right:0;bottom:0;width:auto;max-height:none;background:var(--latar);z-index:4}
-body.menu-buka nav.samping{display:block}main{padding:12px}article{padding:16px}}
-@media (min-width:861px){header.atas button{display:none}}
+body.menu-buka nav.samping{display:block}main{padding:12px}article{padding:16px}header.atas .label{display:none}}

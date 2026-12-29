@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
-<title>Beranda - Panduan ERP</title><link rel="stylesheet" href="gaya.css"></head>
-<body><header class="atas"><a href="index.html">Panduan ERP</a><button type="button" aria-label="Menu">Menu</button></header>
+<title>Beranda - Panduan ERP</title><script>try{var t=localStorage.getItem('panduan-tema');if(t==='gelap'||t==='terang')document.documentElement.dataset.tema=t}catch(e){}</script><link rel="stylesheet" href="gaya.css"></head>
+<body><header class="atas"><a href="index.html">Panduan ERP</a><button type="button" id="tombol-menu" aria-label="Buka atau tutup menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="label">Menu</span></button><button type="button" id="tombol-tema" aria-label="Ganti mode gelap atau terang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="label">Mode gelap</span></button></header>
 <div class="tata"><nav class="samping"><a href="index.html" class="aktif">Beranda</a><a href="gudang.html">Gudang</a><a href="produksi.html">Produksi</a><a href="keuangan.html">Keuangan dan Akuntansi</a><a href="admin.html">Admin</a><a href="purchasing.html">Purchasing</a><a href="manajer.html">Manajer Operasional</a><a href="pimpinan.html">Pimpinan</a></nav><main><article><h1>Panduan ERP</h1><p>Pilih panduan sesuai akun Anda. Untuk latihan, pakai aplikasi latihan yang diberikan admin. Jangan berlatih di aplikasi kerja.</p><div class="kartu-peran"><a href="gudang.html"><b>Gudang</b>Buka panduan</a><a href="produksi.html"><b>Produksi</b>Buka panduan</a><a href="keuangan.html"><b>Keuangan dan Akuntansi</b>Buka panduan</a><a href="admin.html"><b>Admin</b>Buka panduan</a><a href="purchasing.html"><b>Purchasing</b>Buka panduan</a><a href="manajer.html"><b>Manajer Operasional</b>Buka panduan</a><a href="pimpinan.html"><b>Pimpinan</b>Buka panduan</a></div><h2>Berlaku untuk semua orang</h2><ul><li>
 Alamat aplikasi dan sandi awal diberikan langsung oleh admin, tidak lewat grup chat.
 </li><li>
@@ -13,8 +13,20 @@ Sandi dibuat dan diganti oleh admin di menu Pengguna. Lupa sandi atau curiga san
 Tidak ada tombol hapus untuk dokumen. Salah catat dibatalkan atau direvisi, dan riwayatnya tetap tersimpan.
 </li></ul></article></main></div>
 <script>
-document.querySelector('header.atas button').addEventListener('click',()=>document.body.classList.toggle('menu-buka'));
-document.querySelectorAll('nav.samping a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-buka')));
-document.querySelectorAll('article img').forEach(i=>i.addEventListener('click',()=>i.classList.toggle('besar')));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('img.besar').forEach(i=>i.classList.remove('besar'))});
+(function(){
+var b=document.body,h=document.documentElement,lebar=matchMedia('(min-width:861px)');
+function simpan(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function baca(k){try{return localStorage.getItem(k)}catch(e){return null}}
+if(baca('panduan-nav')==='tutup')b.classList.add('nav-tutup');
+document.getElementById('tombol-menu').addEventListener('click',function(){
+  if(lebar.matches){simpan('panduan-nav',b.classList.toggle('nav-tutup')?'tutup':'buka')}else{b.classList.toggle('menu-buka')}
+});
+function gelap(){return h.dataset.tema?h.dataset.tema==='gelap':matchMedia('(prefers-color-scheme:dark)').matches}
+function tandai(){var t=document.getElementById('tombol-tema');t.querySelector('.label').textContent=gelap()?'Mode terang':'Mode gelap'}
+document.getElementById('tombol-tema').addEventListener('click',function(){h.dataset.tema=gelap()?'terang':'gelap';simpan('panduan-tema',h.dataset.tema);tandai()});
+tandai();
+document.querySelectorAll('nav.samping a').forEach(function(a){a.addEventListener('click',function(){b.classList.remove('menu-buka')})});
+document.querySelectorAll('article img').forEach(function(i){i.addEventListener('click',function(){i.classList.toggle('besar')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('img.besar').forEach(function(i){i.classList.remove('besar')})});
+})();
 </script></body></html>
