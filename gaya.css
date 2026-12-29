@@ -36,17 +36,30 @@ body,article,nav.samping,.kartu-peran a{transition:background-color .3s,color .3
 .lipat{flex:none;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--abu);cursor:pointer}
 .lipat:hover{background:var(--garis)}.lipat svg{width:16px;height:16px;transition:transform .25s ease}.grup.buka .lipat svg{transform:rotate(180deg)}
 .isi-grup{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}.grup.buka .isi-grup{grid-template-rows:1fr}.isi-grup>div{overflow:hidden}
-#tombol-tema{border:0;padding:4px 6px}
-.saklar{position:relative;width:46px;height:26px;flex:none;border-radius:999px;background:#ffffff38;transition:background-color .3s}
-.kenop{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--hijau);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.kenop svg{position:absolute;inset:3px;width:14px;height:14px;transition:opacity .25s,transform .3s}
-.kenop .bulan{opacity:0;transform:rotate(-90deg)}
-#tombol-tema[aria-checked=true] .saklar{background:#0b2617}#tombol-tema[aria-checked=true] .kenop{transform:translateX(20px)}
-#tombol-tema[aria-checked=true] .matahari{opacity:0;transform:rotate(90deg)}#tombol-tema[aria-checked=true] .bulan{opacity:1;transform:none}
+.grup .baris.aktif{background:var(--hijau);border-radius:8px}.grup .baris.aktif a.aktif{background:transparent}
+.grup .baris.aktif .lipat{color:#fff}.grup .baris.aktif .lipat:hover{background:#ffffff26}
+header.atas #tombol-tema{border:0;padding:3px;border-radius:999px;background:transparent}
+header.atas #tombol-tema:hover{background:transparent}
+#tombol-tema:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.saklar{position:relative;display:block;width:58px;height:30px;border-radius:999px;overflow:hidden;
+background:#cfe9d9;box-shadow:inset 0 1px 3px #0003,0 0 0 1px #ffffff55;transition:background-color .45s ease}
+.kenop{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+background:#fff;color:#e09a00;box-shadow:0 2px 6px #0004;transition:transform .45s cubic-bezier(.34,1.4,.5,1),background-color .45s,color .45s}
+header.atas #tombol-tema .kenop svg{grid-area:1/1;width:15px;height:15px;transition:opacity .3s,transform .45s cubic-bezier(.34,1.4,.5,1)}
+.kenop .bulan{opacity:0;transform:rotate(-120deg) scale(.4)}
+#tombol-tema:hover .kenop{box-shadow:0 0 0 4px #ffffff40,0 2px 6px #0004}
+#tombol-tema:active .kenop{transform:scale(.88)}
+.bintang{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;transform:scale(0);transition:opacity .4s,transform .4s}
+.bintang:nth-child(1){left:10px;top:8px}.bintang:nth-child(2){left:18px;top:17px;width:2px;height:2px;transition-delay:.08s}.bintang:nth-child(3){left:25px;top:7px;width:2px;height:2px;transition-delay:.16s}
+#tombol-tema[aria-checked=true] .saklar{background:#0b2617}
+#tombol-tema[aria-checked=true] .kenop{transform:translateX(28px);background:#e3ebe6;color:#1f5a39}
+#tombol-tema[aria-checked=true]:active .kenop{transform:translateX(28px) scale(.88)}
+#tombol-tema[aria-checked=true] .matahari{opacity:0;transform:rotate(120deg) scale(.4)}#tombol-tema[aria-checked=true] .bulan{opacity:1;transform:none}
+#tombol-tema[aria-checked=true] .bintang{opacity:.9;transform:none}
 .tirai{display:none}
 @media (max-width:860px){
 body{font-size:15px;line-height:1.6}h1{font-size:22px}h2{font-size:18px;margin-top:26px}main{padding:10px}article{padding:14px}header.atas .label{display:none}
-nav.samping{position:fixed;top:0;left:0;bottom:0;width:min(84vw,320px);max-height:none;padding:0 10px 24px;background:var(--kartu);z-index:30;
+nav.samping{position:fixed;top:0;left:0;bottom:0;height:100vh;height:100dvh;width:min(84vw,320px);max-height:none;overscroll-behavior:contain;padding:0 10px calc(24px + env(safe-area-inset-bottom));background:var(--kartu);z-index:30;
 transform:translateX(-102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;box-shadow:4px 0 24px #0005}
 body.menu-buka nav.samping{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .nav-kepala{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--kartu);padding:14px 4px 10px;margin-bottom:6px;border-bottom:1px solid var(--garis);font-weight:700}
