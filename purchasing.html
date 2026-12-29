@@ -51,6 +51,10 @@ var b=document.body,h=document.documentElement,lebar=matchMedia('(min-width:861p
 function simpan(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function baca(k){try{return localStorage.getItem(k)}catch(e){return null}}
 if(baca('panduan-nav')==='tutup')b.classList.add('nav-tutup');
+var grupBaru=null;
+try{if(sessionStorage.getItem('panduan-buka')===location.pathname.split('/').pop()){sessionStorage.removeItem('panduan-buka');grupBaru=document.querySelector('.grup.buka');if(grupBaru)grupBaru.classList.remove('buka')}}catch(e){}
+requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('siap');if(grupBaru)grupBaru.classList.add('buka')})});
+document.querySelectorAll('.grup .baris a').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('panduan-buka',a.getAttribute('href'))}catch(e){}})});
 var tombolMenu=document.getElementById('tombol-menu');
 function laci(buka){b.classList.toggle('menu-buka',buka);tombolMenu.setAttribute('aria-expanded',buka?'true':'false')}
 tombolMenu.addEventListener('click',function(){
