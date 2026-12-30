@@ -106,7 +106,8 @@ function baca(k){try{return localStorage.getItem(k)}catch(e){return null}}
 if(baca('panduan-nav')==='tutup')b.classList.add('nav-tutup');
 var grupBaru=null;
 try{if(sessionStorage.getItem('panduan-buka')===location.pathname.split('/').pop()){sessionStorage.removeItem('panduan-buka');grupBaru=document.querySelector('.grup.buka');if(grupBaru)grupBaru.classList.remove('buka')}}catch(e){}
-requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('siap');if(grupBaru)grupBaru.classList.add('buka')})});
+// Reflow paksa (bukan rAF ganda) supaya transisi berjalan walau tab baru dibuka di latar.
+void b.offsetWidth;b.classList.add('siap');if(grupBaru){void grupBaru.offsetWidth;grupBaru.classList.add('buka')}
 document.querySelectorAll('.grup .baris a').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('panduan-buka',a.getAttribute('href'))}catch(e){}})});
 var tombolMenu=document.getElementById('tombol-menu');
 function laci(buka){b.classList.toggle('menu-buka',buka);tombolMenu.setAttribute('aria-expanded',buka?'true':'false')}
@@ -124,7 +125,19 @@ function tandai(){saklar.setAttribute('aria-checked',gelap()?'true':'false')}
 saklar.addEventListener('click',function(){h.dataset.tema=gelap()?'terang':'gelap';simpan('panduan-tema',h.dataset.tema);tandai()});
 tandai();
 document.querySelectorAll('nav.samping a').forEach(function(a){a.addEventListener('click',function(){laci(false)})});
-document.querySelectorAll('article img').forEach(function(i){i.addEventListener('click',function(){i.classList.toggle('besar')})});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){laci(false);document.querySelectorAll('img.besar').forEach(function(i){i.classList.remove('besar')})}});
+// Gambar diperbesar di lapisan sendiri: klik di luar gambar, tombol silang, atau Escape menutup
+// (pemilik 30 Des: orang tak menyangka gambarnya harus diklik lagi untuk menutup).
+var lapisan=null,fokusAsal=null;
+function tutupGambar(){if(!lapisan)return;var l=lapisan;lapisan=null;l.classList.remove('tampil');b.style.overflow='';setTimeout(function(){l.remove()},200);if(fokusAsal)fokusAsal.focus()}
+function bukaGambar(i){fokusAsal=document.activeElement;lapisan=document.createElement('div');lapisan.className='lihat-gambar';lapisan.setAttribute('role','dialog');lapisan.setAttribute('aria-modal','true');lapisan.setAttribute('aria-label',i.alt||'Gambar');
+  var t=document.createElement('button');t.type='button';t.className='tutup-gambar';t.setAttribute('aria-label','Tutup gambar');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var g=document.createElement('img');g.src=i.currentSrc||i.src;g.alt=i.alt;
+  lapisan.append(t,g);lapisan.addEventListener('click',function(e){if(e.target!==g)tutupGambar()});
+  document.body.appendChild(lapisan);b.style.overflow='hidden';
+  // Reflow paksa, bukan requestAnimationFrame: rAF tertunda di tab latar, lapisannya jadi tak terlihat
+  // dan tak bisa diklik padahal halaman sudah terkunci (terukur 30 Des).
+  void lapisan.offsetWidth;lapisan.classList.add('tampil');t.focus({preventScroll:true,focusVisible:false})}
+document.querySelectorAll('article img').forEach(function(i){i.addEventListener('click',function(){bukaGambar(i)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(lapisan){tutupGambar()}else{laci(false)}}});
 })();
 </script></body></html>
